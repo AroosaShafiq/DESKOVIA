@@ -1,0 +1,44 @@
+
+{% load static %}
+
+<!-- Announcement Bar -->
+<div class="announcement">
+    Free Nationwide Delivery Above PKR 10,000
+    · Make Space. Make It Yours.
+</div>
+
+<!-- Header -->
+<header>
+
+    <div class="navbar">
+
+        <a href="{% url 'home' %}" class="logo">
+            <span class="logo-name">DESKOVIA</span>
+            <span class="logo-subtitle">WORKSPACE ESSENTIALS</span>
+        </a>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'home' %}#categories">Categories</a>
+            <a href="{% url 'products' %}">Collection</a>
+            <a href="{% url 'home' %}#bundles">Bundles</a>
+            <a href="{% url 'about' %}">Our Story</a>
+        </nav>
+
+        <a href="{% url 'cart' %}" class="cart-link">
+            <span class="cart-icon">🛒</span>
+            Cart (<span id="cart-count">{{ cart_count|default:0 }}</span>)
+        </a>
+
+    </div>
+
+    <div class="category-nav">
+        <a href="{% url 'products' %}">All Essentials</a>
+        <a href="{% url 'products' %}?category=laptop-stands">Laptop Stands</a>
+        <a href="{% url 'products' %}?category=desk-mats">Desk Mats</a>
+        <a href="{% url 'products' %}?category=organizers">Organizers</a>
+        <a href="{% url 'products' %}?category=lighting">Task Lighting</a>
+        <a href="{% url 'products' %}?category=power-cables">Power & Cables</a>
+    </div>
+
+</header>

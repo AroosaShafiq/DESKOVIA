@@ -1,0 +1,324 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}DESKOVIA | Make Space. Make It Yours.{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <p class="eyebrow">WORKSPACE ESSENTIALS</p>
+
+        <h1>Make Space.<br>Make It Yours.</h1>
+
+        <p>
+            Thoughtfully designed essentials for a workspace
+            that inspires focus, comfort and creativity.
+        </p>
+
+        <a href="{% url 'products' %}" class="primary-btn">
+            Explore Collection
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+            src="{% static 'store/images/desk-hero.png' %}"
+            alt="DESKOVIA workspace"
+        >
+
+    </div>
+
+</section>
+
+
+<!-- Categories -->
+<section class="categories section" id="categories">
+
+    <p class="eyebrow">EXPLORE BY CATEGORY</p>
+
+    <h2>Find Your Essentials.</h2>
+
+    <div class="category-cards">
+
+        <a href="{% url 'products' %}?category=laptop-stands">
+
+            <img
+                src="{% static 'store/images/laptop-stands.png' %}"
+                alt="Laptop Stands"
+            >
+
+            <h3>Stands & Risers</h3>
+
+        </a>
+
+
+        <a href="{% url 'products' %}?category=desk-mats">
+
+            <img
+                src="{% static 'store/images/desk-mats.png' %}"
+                alt="Desk Mats"
+            >
+
+            <h3>Desk Mats & Pads</h3>
+
+        </a>
+
+
+        <a href="{% url 'products' %}?category=organizers">
+
+            <img
+                src="{% static 'store/images/organizers.png' %}"
+                alt="Desk Organizers"
+            >
+
+            <h3>Desk Organizers</h3>
+
+        </a>
+
+
+        <a href="{% url 'products' %}?category=lighting">
+
+            <img
+                src="{% static 'store/images/lighting.png' %}"
+                alt="Desk Lighting"
+            >
+
+            <h3>Lighting & Tech</h3>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Best Sellers Slider -->
+<section class="products-section section">
+
+    <p class="eyebrow">CUSTOMER FAVORITES</p>
+
+    <h2>Best Sellers.</h2>
+
+    <p>Thoughtful essentials for your everyday workspace.</p>
+
+
+    <div class="slider-container">
+
+        <!-- Previous Button -->
+        <button
+            class="slider-prev"
+            type="button"
+            aria-label="Previous products"
+        >
+            &#10094;
+        </button>
+
+
+        <!-- Product Slider -->
+        <div class="product-grid best-sellers-slider">
+
+            {% for product in featured_products %}
+
+                {% include 'store/includes/product_card.html' %}
+
+            {% empty %}
+
+                <p>Our best sellers will appear here soon.</p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Next Button -->
+        <button
+            class="slider-next"
+            type="button"
+            aria-label="Next products"
+        >
+            &#10095;
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- Dream Desk Banner -->
+<section class="dream-desk">
+
+    <div>
+
+        <p class="eyebrow">CREATE YOUR SPACE</p>
+
+        <h2>Your Dream Desk Starts Here.</h2>
+
+        <p>
+            Bring together comfort, organization and timeless design.
+        </p>
+
+        <a href="{% url 'products' %}" class="primary-btn">
+            Shop Essentials
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Full Collection -->
+<section class="products-section section" id="collection">
+
+    <p class="eyebrow">THE DESKOVIA COLLECTION</p>
+
+    <h2>Every Detail Matters.</h2>
+
+    <div class="product-grid collection-grid">
+
+        {% for product in products %}
+
+            <div class="collection-card {% if forloop.counter > 4 %}hidden-card{% endif %}">
+                {% include 'store/includes/product_card.html' %}
+            </div>
+
+        {% empty %}
+
+            <p>No products available right now.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <button type="button" class="primary-btn view-more-btn" id="viewMoreBtn">
+        View More
+    </button>
+
+</section>
+
+
+<!-- Brand Story -->
+<section class="story section" id="story">
+
+    <div class="story-content">
+
+        <p class="eyebrow">OUR PHILOSOPHY</p>
+
+        <h2>Designed for Quiet Focus.</h2>
+
+        <p>
+            At DESKOVIA, we believe your workspace should be more
+            than just a place to work. It should reflect your style,
+            support your productivity and bring calm to your everyday routine.
+        </p>
+
+        <a href="{% url 'about' %}" class="primary-btn">
+            Discover Our Story
+        </a>
+
+    </div>
+
+
+    <div class="story-stats">
+
+        <div>
+            <h3>12+</h3>
+            <p>Curated Essentials</p>
+        </div>
+
+        <div>
+            <h3>Thoughtful</h3>
+            <p>Product Design</p>
+        </div>
+
+        <div>
+            <h3>Everyday</h3>
+            <p>Workspace Comfort</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Bundle Offer -->
+<section class="bundle section" id="bundles">
+
+    <div class="bundle-content">
+
+        <p class="eyebrow">THE PERFECT COMBINATION</p>
+
+        <h2>The Complete Focus Bundle.</h2>
+
+        <p>
+            Bring your workspace together with carefully selected
+            essentials for a more organized desk.
+        </p>
+
+        <p class="bundle-price">PKR 22,600</p>
+
+        <a href="{% url 'products' %}" class="primary-btn">
+            Explore Collection
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Testimonials -->
+<section class="testimonials section">
+
+    <p class="eyebrow">THE DESKOVIA EXPERIENCE</p>
+
+    <h2>Made for Better Workdays.</h2>
+
+    <div class="testimonial-cards">
+
+        <div>
+
+            <p>
+                "A simple and thoughtful way to organize my workspace."
+            </p>
+
+            <h4>Sample Customer</h4>
+
+        </div>
+
+
+        <div>
+
+            <p>
+                "The clean design fits beautifully into my desk setup."
+            </p>
+
+            <h4>Sample Customer</h4>
+
+        </div>
+
+
+        <div>
+
+            <p>
+                "Workspace essentials that keep things organized."
+            </p>
+
+            <h4>Sample Customer</h4>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Newsletter -->
+{% include 'store/includes/newsletter.html' %}
+
+
+{% endblock %}

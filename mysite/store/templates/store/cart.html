@@ -1,0 +1,108 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}Shopping Cart | DESKOVIA{% endblock %}
+
+{% block content %}
+
+<section class="cart-page section">
+
+    <div class="cart-heading">
+        <p class="eyebrow">YOUR SHOPPING BAG</p>
+        <h1>Your Cart.</h1>
+        <p>Review your selected workspace essentials.</p>
+    </div>
+
+
+    {% if cart_items %}
+
+        <div class="cart-items">
+
+            {% for item in cart_items %}
+
+                <div class="cart-item">
+
+                    <img
+                        src="{{ item.product.image }}"
+                        alt="{{ item.product.name }}"
+                    >
+
+                    <div class="cart-item-info">
+
+                        <h3>{{ item.product.name }}</h3>
+
+                        <p>PKR {{ item.product.price }}</p>
+
+                        <form method="POST" action="{% url 'update_cart' item.product.id %}">
+
+                            {% csrf_token %}
+
+                            <label>Quantity:</label>
+
+                            <input
+                                type="number"
+                                name="quantity"
+                                value="{{ item.quantity }}"
+                                min="1"
+                                max="10"
+                            >
+
+                            <button type="submit">Update</button>
+
+                        </form>
+
+                        <form method="POST" action="{% url 'remove_from_cart' item.product.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit">Remove</button>
+
+                        </form>
+
+                    </div>
+
+                    <strong>
+                        PKR {{ item.subtotal }}
+                    </strong>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="cart-summary">
+
+            <h2>Order Summary</h2>
+
+            <p>
+                Total:
+                <strong>PKR {{ cart_total }}</strong>
+            </p>
+
+            <a href="{% url 'checkout' %}" class="primary-btn">
+                Proceed to Checkout
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-cart">
+
+            <h2>Your cart is empty.</h2>
+
+            <p>Explore our collection and find something for your workspace.</p>
+
+            <a href="{% url 'products' %}" class="primary-btn">
+                Explore Collection
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

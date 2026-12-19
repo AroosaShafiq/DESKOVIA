@@ -1,0 +1,61 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} | DESKOVIA{% endblock %}
+
+{% block content %}
+
+<section class="product-detail section">
+
+    <div class="product-detail-image">
+
+        <img
+            src="{% static 'store/images/' %}{{ product.image }}"
+            alt="{{ product.name }}"
+        >
+
+    </div>
+
+
+    <div class="product-detail-info">
+
+        <p class="eyebrow">DESKOVIA COLLECTION</p>
+
+        <h1>{{ product.name }}</h1>
+
+        <h2>PKR {{ product.price }}</h2>
+
+        <p>{{ product.description }}</p>
+
+
+        <form method="POST" action="#">
+
+            {% csrf_token %}
+
+            <label for="quantity">Quantity</label>
+
+            <input
+                type="number"
+                id="quantity"
+                name="quantity"
+                value="1"
+                min="1"
+                max="10"
+            >
+
+            <button type="submit" class="primary-btn">
+                Add to Cart
+            </button>
+
+        </form>
+
+
+        <p class="product-note">
+            Thoughtfully selected workspace essentials.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% load static %}
+<div class="product-card">
+
+    <a href="{% url 'product_detail' product.id %}">
+        <img src="{% static 'store/images/' %}{{ product.image }}" alt="{{ product.name }}">
+    </a>
+
+    <div class="product-info">
+        <h3>
+            <a href="{% url 'product_detail' product.id %}">
+                {{ product.name }}
+            </a>
+        </h3>
+
+        <p>{{ product.description }}</p>
+
+        <strong>PKR {{ product.price }}</strong>
+    </div>
+
+    <button
+        type="button"
+        class="add-to-cart-btn"
+        data-product-id="{{ product.id }}"
+        data-product-name="{{ product.name }}"
+        data-product-price="{{ product.price }}">
+        Add to Cart
+    </button>
+
+</div>

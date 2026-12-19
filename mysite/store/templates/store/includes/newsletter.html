@@ -1,0 +1,26 @@
+
+<!-- Newsletter -->
+<section class="newsletter">
+
+    <p class="eyebrow">JOIN THE JOURNAL</p>
+
+    <h2>Workspace Notes & Early Drops</h2>
+
+    <p>
+        Receive workspace inspiration and new product updates.
+    </p>
+
+    <form method="POST" action="#">
+        {% csrf_token %}
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Enter your email address"
+            required
+        >
+
+        <button type="submit">Subscribe</button>
+    </form>
+
+</section>
